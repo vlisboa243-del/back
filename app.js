@@ -34,7 +34,7 @@ app.get('/', (req, res) => {
 app.get('/products', async (req, res) => {
     try {
         const { data, error } = await supabase
-            .from('products')
+            .from('product')
             .select('*')
             .order('id', { ascending: true });
 
@@ -61,7 +61,7 @@ app.get('/products/:id', async (req, res) => {
         }
 
         const { data, error } = await supabase
-            .from('products')
+            .from('product')
             .select('*')
             .eq('id', id)
             .maybeSingle();
@@ -107,7 +107,7 @@ app.post('/products', async (req, res) => {
         }
 
         const { data, error } = await supabase
-            .from('products')
+            .from('product')
             .insert({
                 name: name.trim(),
                 description: description.trim(),
@@ -159,7 +159,7 @@ app.put('/products/:id', async (req, res) => {
         }
 
         const { data, error } = await supabase
-            .from('products')
+            .from('product')
             .update({
                 name: name.trim(),
                 description: description.trim(),
@@ -201,7 +201,7 @@ app.delete('/products/:id', async (req, res) => {
         }
 
         const { data, error } = await supabase
-            .from('products')
+            .from('product')
             .delete()
             .eq('id', id)
             .select()
